@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEGENDS OF ETERNIA - Launch Day</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: 'Cinzel', 'Merriweather', serif;
+      background: #05070f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #13162e 0%, #05070f 45%, #020306 100%);
+      color: #f9f9fb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .poster {
+      width: min(1400px, 100%);
+      aspect-ratio: 9 / 16;
+      max-height: 1100px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 32px;
+      box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55);
+      background: radial-gradient(circle at 20% 10%, rgba(255, 188, 60, 0.18), transparent 18%),
+                  radial-gradient(circle at 85% 15%, rgba(94, 187, 255, 0.14), transparent 22%),
+                  linear-gradient(180deg, #121429 0%, #05070f 40%, #050a12 70%, #020206 100%);
+    }
+
+    .poster::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 25% 20%, rgba(255, 246, 180, 0.18), transparent 14%),
+        radial-gradient(circle at 83% 18%, rgba(182, 109, 255, 0.12), transparent 16%),
+        radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.06), transparent 10%),
+        linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.35) 100%);
+      pointer-events: none;
+    }
+
+    .poster-header {
+      position: absolute;
+      top: 36px;
+      left: 36px;
+      right: 36px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .launch-badge {
+      padding: 16px 28px;
+      border-radius: 100px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 1rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #ffebc4;
+      backdrop-filter: blur(10px);
+    }
+
+    .poster-title {
+      position: absolute;
+      bottom: 220px;
+      left: 40px;
+      right: 40px;
+      z-index: 2;
+      display: grid;
+      gap: 12px;
+    }
+
+    .poster-title h1 {
+      margin: 0;
+      font-size: clamp(4rem, 7vw, 7.4rem);
+      line-height: 0.95;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f6f5f0;
+      text-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+    }
+
+    .poster-title p {
+      margin: 0;
+      font-size: clamp(1rem, 1.4vw, 1.35rem);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      text-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .poster-ground {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 320px;
+      background: linear-gradient(180deg, transparent 0%, rgba(2, 4, 12, 0.95) 50%, #020206 100%);
+      z-index: 1;
+    }
+
+    .mystic-forest,
+    .ancient-kingdom,
+    .dragon-auras {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .mystic-forest {
+      background-image:
+        radial-gradient(circle at 15% 80%, rgba(83, 206, 226, 0.04), transparent 18%),
+        linear-gradient(180deg, transparent 42%, rgba(17, 28, 47, 0.75) 65%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.02) 1px, transparent 1px, transparent 40px);
+      mix-blend-mode: screen;
+      opacity: 0.45;
+      filter: blur(1px);
+    }
+
+    .ancient-kingdom {
+      background-image:
+        radial-gradient(circle at 64% 32%, rgba(255, 198, 120, 0.16), transparent 15%),
+        linear-gradient(180deg, transparent 50%, rgba(20, 29, 49, 0.9) 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, black 20%, black 100%);
+    }
+
+    .ancient-kingdom::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320"><path d="M20 240 Q200 120 360 230 T840 210 T1180 160 L1200 320 L0 320 Z" fill="rgba(255,255,255,0.08)"/><path d="M0 280 Q220 180 420 260 T860 240 T1200 140 L1200 320 L0 320 Z" fill="rgba(255,255,255,0.06)"/></svg>');
+      background-size: cover;
+      opacity: 0.9;
+      transform: translateY(12%);
+    }
+
+    .dragon-auras {
+      background: radial-gradient(circle at 18% 8%, rgba(247, 108, 116, 0.24), transparent 16%),
+                  radial-gradient(circle at 82% 14%, rgba(99, 207, 255, 0.22), transparent 20%),
+                  radial-gradient(circle at 50% 42%, rgba(132, 105, 255, 0.16), transparent 22%);
+      opacity: 0.95;
+      mix-blend-mode: screen;
+      filter: blur(1.8px);
+    }
+
+    .hero-figure {
+      position: absolute;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 42%;
+      max-width: 580px;
+      aspect-ratio: 0.92;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-outline {
+      position: absolute;
+      inset: 0;
+      border-radius: 40% 40% 18% 18% / 10% 10% 24% 24%;
+      background: radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.16), transparent 15%),
+                  linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.15));
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-silhouette {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 70%;
+      height: 84%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(20, 30, 58, 0.08), rgba(10, 12, 18, 0.97));
+      clip-path: polygon(48% 4%, 55% 20%, 62% 28%, 66% 35%, 69% 56%, 73% 60%, 78% 91%, 61% 98%, 38% 98%, 32% 88%, 33% 58%, 36% 48%, 40% 39%, 43% 30%, 47% 18%);
+      overflow: hidden;
+    }
+
+    .hero-silhouette::before {
+      content: '';
+      position: absolute;
+      top: 12%;
+      left: 14%;
+      width: 24%;
+      height: 32%;
+      background: radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.15), transparent 45%);
+      transform: rotate(-18deg);
+    }
+
+    .hero-sword {
+      position: absolute;
+      bottom: 26%;
+      right: 10%;
+      width: 8%;
+      height: 58%;
+      background: linear-gradient(180deg, #fff 0%, #d4f0ff 18%, #7a7cff 42%, #06102a 68%, #05111f 100%);
+      border-radius: 16px 16px 24px 24px;
+      transform: rotate(14deg);
+      box-shadow: 0 0 50px rgba(101, 172, 255, 0.7);
+      filter: drop-shadow(0 0 30px rgba(101, 172, 255, 0.35));
+    }
+
+    .hero-sword::before {
+      content: '';
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      width: 220%;
+      height: 14px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.96) 50%, transparent 100%);
+      transform: translateX(-50%);
+      border-radius: 999px;
+      filter: blur(1px);
+    }
+
+    .hero-sword::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 40%;
+      width: 18px;
+      height: 24px;
+      background: radial-gradient(circle, rgba(255,255,255,0.85), rgba(255,255,255,0.05));
+      border-radius: 50%;
+    }
+
+    .glow-rings {
+      position: absolute;
+      inset: auto 10% 50%;
+      width: 24%;
+      height: 24%;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 0 120px rgba(126, 212, 255, 0.32);
+      mix-blend-mode: screen;
+      filter: blur(1px);
+    }
+
+    .dragon-silhouette {
+      position: absolute;
+      bottom: 18%;
+      left: 4%;
+      width: 32%;
+      height: 32%;
+      background: radial-gradient(circle at 40% 20%, rgba(255, 92, 110, 0.35), transparent 18%),
+                  linear-gradient(135deg, rgba(255, 52, 52, 0.18), transparent 62%);
+      clip-path: polygon(8% 48%, 16% 42%, 24% 34%, 32% 26%, 42% 24%, 48% 18%, 58% 12%, 70% 10%, 80% 14%, 88% 22%, 90% 34%, 86% 46%, 78% 52%, 68% 56%, 54% 62%, 38% 71%, 24% 72%, 15% 66%);
+      transform: rotate(-4deg);
+      opacity: 0.74;
+      filter: blur(0.5px);
+    }
+
+    .dragon-silhouette::before {
+      content: '';
+      position: absolute;
+      top: 18%;
+      left: 58%;
+      width: 24%;
+      height: 18%;
+      background: radial-gradient(circle, rgba(255, 211, 127, 0.8), transparent 58%);
+      border-radius: 50%;
+    }
+
+    .dragon-silhouette-right {
+      position: absolute;
+      bottom: 10%;
+      right: 2%;
+      width: 28%;
+      height: 24%;
+      background: radial-gradient(circle at 30% 20%, rgba(144, 161, 255, 0.3), transparent 16%),
+                  linear-gradient(135deg, rgba(102, 230, 255, 0.16), transparent 58%);
+      clip-path: polygon(7% 52%, 18% 38%, 28% 28%, 38% 20%, 46% 18%, 56% 14%, 66% 15%, 74% 22%, 82% 32%, 88% 46%, 84% 58%, 74% 64%, 62% 70%, 44% 74%, 28% 72%, 14% 64%);
+      transform: rotate(12deg);
+      opacity: 0.8;
+      filter: blur(0.5px);
+    }
+
+    .poster-footer {
+      position: absolute;
+      bottom: 28px;
+      left: 40px;
+      right: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      z-index: 2;
+    }
+
+    .footer-copy {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.63);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .poster-tag {
+      padding: 12px 18px;
+      border-radius: 100px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fce8c7;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      font-size: 0.95rem;
+      backdrop-filter: blur(10px);
+    }
+
+    @media (max-width: 900px) {
+      .poster {
+        aspect-ratio: 10 / 16;
+      }
+
+      .poster-header,
+      .poster-title,
+      .poster-footer {
+        left: 24px;
+        right: 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 20px;
+      }
+
+      .poster {
+        width: 100%;
+        max-height: none;
+        aspect-ratio: auto;
+        height: 90vh;
+      }
+
+      .poster-title h1 {
+        font-size: 3rem;
+      }
+
+      .poster-title p,
+      .launch-badge,
+      .footer-copy,
+      .poster-tag {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <div class="poster-header">
+      <div class="launch-badge">Launch Day</div>
+      <div class="poster-tag">Epic Fantasy RPG</div>
+    </div>
+
+    <div class="mystic-forest"></div>
+    <div class="dragon-auras"></div>
+    <div class="ancient-kingdom"></div>
+    <div class="hero-figure">
+      <div class="hero-outline"></div>
+      <div class="hero-silhouette"></div>
+      <div class="hero-sword"></div>
+      <div class="glow-rings"></div>
+      <div class="dragon-silhouette"></div>
+      <div class="dragon-silhouette-right"></div>
+    </div>
+    <div class="poster-title">
+      <h1>LEGENDS OF ETERNIA</h1>
+      <p>Launch Day</p>
+    </div>
+    <div class="poster-footer">
+      <div class="footer-copy">A legendary warrior. Magical dragons. Ancient kingdoms.</div>
+      <div class="poster-tag">4K Ultra Realistic</div>
+    </div>
+    <div class="poster-ground"></div>
+  </div>
+</body>
+</html>
